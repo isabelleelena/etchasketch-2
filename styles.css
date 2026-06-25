@@ -1,0 +1,13 @@
+.drawing-pad {
+    display: flex;
+    flex-wrap: wrap;
+    width: 70px;
+}
+
+.square {
+    width: 10px;
+    height: 10px;
+    margin: 2px;
+    background-color: rgb(255, 255, 255);
+    border: 1px solid black;
+}
