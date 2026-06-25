@@ -13,6 +13,7 @@ button.addEventListener("click", () => {
     generateDrawingSquares(userInput, newGrid);
     
     let deleteButton = document.createElement("button");
+    deleteButton.classList.add("delete-button");
     deleteButton.textContent = "Start again";
     deleteSection.append(deleteButton);
 
@@ -28,7 +29,7 @@ button.addEventListener("click", () => {
 function generateDrawingSquares(size, placement) {
 
     let squareRoot = Math.sqrt(size);
-    let width = squareRoot * 16;
+    let width = squareRoot * 26;
 
     placement.style.width = `${width}px`;
 
@@ -44,9 +45,9 @@ function generateDrawingSquares(size, placement) {
             const bgColor = styles.getPropertyValue("background-color")
 
             if (bgColor === "rgb(255, 255, 255)") {
-                square.style.backgroundColor = "rgb(0, 0, 0)";
+                square.style.backgroundColor = "rgb(255, 170, 0)";
             }
-            else if (bgColor === "rgb(0, 0, 0)") {
+            else if (bgColor === "rgb(255, 170, 0)") {
                 square.style.backgroundColor = "rgb(255, 255, 255)";
             }
         })
