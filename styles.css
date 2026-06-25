@@ -1,7 +1,11 @@
 .drawing-pad {
     display: flex;
     flex-wrap: wrap;
-    width: 70px;
+}
+
+.grid {
+    display: flex;
+    flex-wrap: wrap;
 }
 
 .square {
