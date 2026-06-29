@@ -9,20 +9,38 @@ button.addEventListener("click", () => {
     newGrid.classList.add("grid");
     drawingPad.appendChild(newGrid);
 
-    let userInput = Number(prompt("Please enter a square number:"));
-    generateDrawingSquares(userInput, newGrid);
-    
-    let deleteButton = document.createElement("button");
-    deleteButton.classList.add("delete-button");
-    deleteButton.textContent = "Start again";
-    deleteSection.append(deleteButton);
+    let userInput = Number(prompt("Please enter a square number less than 100:"));
 
-    deleteButton.addEventListener("click", () => {
-        userInput = 0;
-        newGrid.remove();
-        deleteButton.remove();
-    })
-})
+    function promptResponse() {
+
+    generateDrawingSquares(userInput, newGrid);
+        
+        let deleteButton = document.createElement("button");
+        deleteButton.classList.add("delete-button");
+        deleteButton.textContent = "Start again";
+        deleteSection.append(deleteButton);
+
+        deleteButton.addEventListener("click", () => {
+            userInput = 0;
+            newGrid.remove();
+            deleteButton.remove();
+        });
+
+    }
+
+    if (userInput <= 100) {
+
+        promptResponse();
+
+        }
+
+    else {
+
+        userInput = Number(prompt("ERROR: Please reenter your number, ensuring it is a square number less than 100:"));
+        promptResponse();
+        
+    };
+});
 
 // function that creates the size of drawing pad required based on input from user
 
@@ -54,3 +72,5 @@ function generateDrawingSquares(size, placement) {
     }
 
 }
+
+
