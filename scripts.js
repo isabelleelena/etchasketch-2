@@ -9,7 +9,7 @@ button.addEventListener("click", () => {
     newGrid.classList.add("grid");
     drawingPad.appendChild(newGrid);
 
-    let userInput = Number(prompt("Please enter a square number less than 100:"));
+    let userInput = Number(prompt("Please enter a square number less than 400:"));
 
     function promptResponse() {
 
@@ -28,7 +28,7 @@ button.addEventListener("click", () => {
 
     }
 
-    if (userInput <= 100) {
+    if (userInput <= 400) {
 
         promptResponse();
 
@@ -36,7 +36,7 @@ button.addEventListener("click", () => {
 
     else {
 
-        userInput = Number(prompt("ERROR: Please reenter your number, ensuring it is a square number less than 100:"));
+        userInput = Number(prompt("ERROR: Please reenter your number, ensuring it is a square number less than 400:"));
         promptResponse();
         
     };
@@ -60,17 +60,22 @@ function generateDrawingSquares(size, placement) {
 
         square.addEventListener('mouseenter', () => {
             const styles = window.getComputedStyle(square);
-            const bgColor = styles.getPropertyValue("background-color")
+            const bgColor = styles.getPropertyValue("background-color"); 
+            square.style.backgroundColor = getRandomRgb();
 
-            if (bgColor === "rgb(255, 255, 255)") {
-                square.style.backgroundColor = "rgb(255, 170, 0)";
-            }
-            else if (bgColor === "rgb(255, 170, 0)") {
-                square.style.backgroundColor = "rgb(255, 255, 255)";
-            }
+            let currentOpacity = square.style.opacity || "1";
+            square.style.opacity = parseFloat(currentOpacity) + 0.1
         })
     }
 
+}
+
+function getRandomRgb() {
+    let r = Math.floor(Math.random() * 256);
+    let g = Math.floor(Math.random() * 256);
+    let b = Math.floor(Math.random() * 256);
+
+    return `rgb(${r}, ${g}, ${b})`
 }
 
 
