@@ -54,17 +54,20 @@ function generateDrawingSquares(size, placement) {
     let i;
 
     for (i = 1; i <= size; i++) {
+
+        let counter = 100;
         let square = document.createElement("div");
         square.classList.add("square");
         placement.appendChild(square);
 
         square.addEventListener('mouseenter', () => {
+            
             const styles = window.getComputedStyle(square);
             const bgColor = styles.getPropertyValue("background-color"); 
             square.style.backgroundColor = getRandomRgb();
+            square.style.filter = `brightness(${counter}%)`;
+            counter -= 10;
 
-            let currentOpacity = square.style.opacity || "1";
-            square.style.opacity = parseFloat(currentOpacity) + 0.1
         })
     }
 
